@@ -1,19 +1,19 @@
 from viewer.settings_common import *
 
-FLAVOUR = 'viewer-dev'
+FLAVOUR = 'viewer-rubin'
 
 HOSTNAME = 'www.legacysurvey.org'
 
 DEBUG = True
 DEBUG_LOGGING = False
 
-USER_QUERY_DIR = '/tmp/viewer-dev-user'
+USER_QUERY_DIR = '/tmp/viewer-rubin-user'
 
 DESI_PROSPECT_DIR = '/tmp/desi-prospect'
 
 READ_ONLY_BASEDIR = True
 
-ROOT_URL = '/viewer-dev'
+ROOT_URL = '/viewer-rubin'
 STATIC_URL_PATH = ROOT_URL + '/static'
 
 FORCE_SCRIPT_NAME = ROOT_URL

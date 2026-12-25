@@ -258,6 +258,9 @@ def lookup_any_targetid(tid):
         print('Found it!')
     return t
 
+def is_rubin(req):
+    return (settings.FLAVOUR == 'viewer-rubin')
+
 def index(req, **kwargs):
     if is_decaps(req):
         return decaps(req)
@@ -271,6 +274,10 @@ def index(req, **kwargs):
                       default_radec=(20.7415, 16.9267,),
                       default_zoom=10,
                       default_layer='dfuws')
+    if is_rubin(req):
+        kwargs.update(default_layer='lsst',
+                      default_radec=(37.8647, 6.9819),
+                      )
     return _index(req, **kwargs)
 
 def _index(req,
