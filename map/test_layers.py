@@ -6,6 +6,9 @@ test_layers.append(('mdw-halpha', 'MDW H-alpha Survey'))
 test_layers.append(('niji', 'Niji quick-look'))
 test_layers.append(('lsst', 'LSST DP1'))
 
+from map.recalib_layers import menu as recalib_menu
+test_layers.extend(recalib_menu)
+
 # test_layers.append(('cfht-cosmos-cahk', "CFHT CaH+K images"))
 # 
 # test_layers.append(("suprime-L427", "Suprime IA-L427 filter images"))

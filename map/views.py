@@ -559,6 +559,11 @@ def _index(req,
         import traceback
         traceback.print_exc()
 
+    from map.recalib_layers import native_zoom
+    for name,zoom in native_zoom.items():
+        if name in tile_layers:
+            tile_layers[name][2] = zoom
+
     keys = tile_layers.keys()
     for k in keys:
         over = settings.LAYER_OVERRIDES.get(k)
@@ -8976,6 +8981,10 @@ def get_layer(name, default=None):
 
     elif name == 'niji':
         layer = NijiLayer('niji')
+
+    elif name.startswith(('dr11-recalib', 'rubin-recalib')):
+        from map.recalib_layers import get_recalib_layer
+        layer = get_recalib_layer(name)
 
     elif name == 'lsst':
         survey = get_survey(name)
