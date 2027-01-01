@@ -6784,9 +6784,11 @@ class OutliersLayer(DecalsLayer):
         return wcs
 
     def render_into_wcs(self, wcs, zoom, x, y, bands=None, general_wcs=False,
-                        scale=None, tempfiles=None):
+                        scale=None, tempfiles=None, invvar=False, maskbits=False):
         import numpy as np
         from astrometry.util.resample import resample_with_wcs, OverlapError
+        if zoom < 12:
+            return None
         if scale is None:
             scale = self.get_scale(zoom, x, y, wcs)
         if not general_wcs:
@@ -8771,7 +8773,7 @@ def image_stamp(req, surveyname, ccd, iv=False, dq=False, sky=False, skysub=Fals
         outlier_bricks = bricks_touching_wcs(chipwcs, survey=survey)
         for b in outlier_bricks:
             print('Reading outlier mask for brick', b.brickname,
-                  ':', survey.find_file('outliers_mask', brick=b.brickname, output=False))
+                  ':', survey.find_file('outliers-mask', brick=b.brickname, output=False))
             ok = read_outlier_mask_file(survey, [tim], b.brickname, pos_neg_mask=posneg_mask,
                                         subimage=False, output=False)
         # OUTLIER_POS = 1
@@ -9275,6 +9277,12 @@ def get_layer(name, default=None):
     elif name == 'ls-dr10-segmentation':
         dr10 = get_layer('ls-dr10-model')
         layer = LsSegmentationLayer(dr10)
+
+    elif name == 'outliers-ls-dr11-south':
+        basename = 'ls-dr11-south'
+        survey = get_survey(basename)
+        print('Survey:', survey)
+        layer = OutliersLayer(name, name, survey)
 
     elif name == 'outliers-ast':
         basename = 'asteroids-i'
@@ -10183,7 +10191,13 @@ if __name__ == '__main__':
     #r = c.get('/cutout.jpg?ra=54.4717&dec=-19.0242&layer=ls-dr11&pixscale=0.13')
     #r = c.get('/minor_planet_center_lookup/?ra=218.6086&dec=-1.0385&date=2015-04-11%2005:58:36.111660&camera=decam')
     #r = c.get('/exposures/?ra=150.0457&dec=2.1234&layer=ls-dr10')
-    r = c.get('/exposures-tgz/?ra=150.0457&dec=2.1234&size=100&layer=ls-dr10')
+    #r = c.get('/exposures-tgz/?ra=150.0457&dec=2.1234&size=100&layer=ls-dr10')
+    #r = c.get('/outliers-ls-dr11-south/1/14/6376/4569.jpg')
+    #r = c.get('/outliers-ls-dr11-south/1/14/8063/8494.jpg')
+    #r = c.get('/namequery/?obj=ESO%20137-G006')
+    #r = c.get('/bricks/?ralo=244.4963&rahi=245.0161&declo=-63.3313&dechi=-63.1976&layer=ls-dr11')
+    #r = c.get('/namequery/?obj=PGC 3073577')
+    r = c.get('/namequery/?obj=IC 4931')
     f = open('out.jpg', 'wb')
     for x in r:
         f.write(x)
