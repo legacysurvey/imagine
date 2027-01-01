@@ -7856,6 +7856,10 @@ def exposures_common(req, tgz, copsf):
     CCDs.cut(np.isin(CCDs.filter, list(layer.get_bands())))
     #print('After cutting down to the available bands in this layer:', len(CCDs), 'CCDs')
 
+    if 'expnum' in req.GET:
+        expnum = int(req.GET.get('expnum'), 10)
+        CCDs.cut(CCDs.expnum == expnum)
+
     filterorder = dict(g=0, r=1, i=2, z=3)
 
     CCDs = CCDs[np.lexsort((CCDs.ccdname, CCDs.expnum,
