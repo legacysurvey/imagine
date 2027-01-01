@@ -1057,6 +1057,30 @@ def query_simbad(q):
     t = T[0]
     return True, (t.ra_d, t.dec_d)
 
+def query_ned_api(q):
+    import requests
+    from xml.dom.minidom import parseString
+
+    url = 'https://ned.ipac.caltech.edu/NED::API/OverviewOfObject'
+    req = requests.get(url, params={'TARGET': q})
+    print('Req:', req)
+    xml = req.text
+    dom = parseString(xml)
+    print('dom:', dom.toxml())
+
+    from astrometry.util.siap import siap_parse_result
+    T = siap_parse_result(txt=xml)
+    print('Table:', T)
+    T.about()
+
+    assert(len(T) == 1)
+
+    ra = T.get('lon (equatorial j2000)')
+    dec = T.get('lat (equatorial j2000)')
+    ra = float(ra[0])
+    dec = float(dec[0])
+    return True,(ra,dec)
+
 def query_ned(q):
     from urllib.request import urlopen
     from urllib.parse import urlencode
@@ -1149,7 +1173,8 @@ def name_query(req):
     try:
         print('Obj name:', obj)
         #result,val = query_ned(obj)
-        result,val = query_simbad(obj)
+        #result,val = query_simbad(obj)
+        result,val = query_ned_api(obj)
         print('Result:', result, 'val', val)
         if result:
             ra,dec = val
